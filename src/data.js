@@ -20,22 +20,22 @@ export const films = [
 export const projects = [
   {
     id: 'quiz', kind: 'Quiz platform', name: 'Simple Quiz Tracker',
-    hook: 'Timed quizzes that score themselves.',
+    hook: 'Role-based timed quizzes with automatic scoring.',
     beats: [
-      ['The problem', 'Admins and quiz takers need separate flows, and a timed test has to submit and score itself.'],
-      ['What I built', 'A React.js platform with Firebase Authentication, role-based access, a timed quiz engine with auto-submit and an admin panel.'],
-      ['The result', 'An instant correct and incorrect score breakdown in a fully responsive interface.'],
+      ['The problem', 'Admins and quiz takers need separate workflows, and a timed test must auto-submit and score itself reliably.'],
+      ['What I built', 'A React.js platform with Firebase Authentication, role-based admin/user flows, a timed quiz engine with auto-submit, and an admin panel to add, edit and delete questions via REST APIs.'],
+      ['The result', 'An instant correct/incorrect score breakdown delivered in a responsive interface.'],
     ],
     stack: 'React.js · Firebase · JavaScript · REST APIs · HTML5 · CSS3 · Git',
     repo: 'https://github.com/yaashinisekar/OnlineQuizTracker', url: 'quiz tracker',
   },
   {
     id: 'exp', kind: 'Finance app', name: 'Smart Expense Tracker',
-    hook: 'Know when a budget is about to break.',
+    hook: 'Full-stack expense tracking with budget threshold alerts.',
     beats: [
-      ['The problem', 'Income and expenses need to be recorded, categorised and watched against a budget, securely.'],
-      ['What I built', 'Spring Boot CRUD REST APIs with input validation, normalised MySQL schemas and JWT authentication.'],
-      ['The result', 'A dashboard of spending patterns and income trends, with automated budget-cap alerts.'],
+      ['The problem', 'Income and expenses need to be recorded, categorised and tracked against budget limits securely.'],
+      ['What I built', 'JWT authentication, Spring Boot CRUD REST APIs with input validation, and a normalised MySQL schema—planned from Figma wireframes and API contracts.'],
+      ['The result', 'An analytics dashboard with spending and income charts, plus automated budget-cap threshold alerts.'],
     ],
     stack: 'Java · Spring Boot · React.js · MySQL · Tailwind CSS · JWT · REST APIs',
     repo: 'https://github.com/yaashinisekar/SmartExpenseTracker', url: 'expense tracker',
@@ -55,11 +55,11 @@ export const facts = [
   ['CGPA', '8.0'], ['Focus', 'Full-stack development'],
 ];
 
-// family: 0 black (languages, backend), 1 blue (frontend), 2 white (data, design, tools)
+// family: 0 black (Languages & Backend), 1 blue (Frontend & Database), 2 white (Design, Analytics & Tools)
 export const skills = [
-  ['Java', 0], ['JavaScript', 0], ['SQL', 0], ['Spring Boot', 0], ['REST APIs', 0], ['JPA', 0], ['Micro services', 0], ['JWT', 0], ['Firebase Auth', 0],
-  ['React.js', 1], ['Tailwind CSS', 1], ['HTML5', 1], ['CSS3', 1],
-  ['MySQL', 2], ['Figma', 2], ['Adobe XD', 2], ['Canva', 2], ['Power BI', 2], ['Python', 2], ['Pandas', 2], ['NumPy', 2], ['Git', 2], ['GitHub', 2], ['VS Code', 2],
+  ['Java', 0], ['JavaScript (ES6+)', 0], ['SQL', 0], ['Spring Boot', 0], ['REST APIs', 0], ['JPA', 0], ['Microservices', 0], ['JWT Auth', 0], ['Firebase Auth', 0],
+  ['React.js', 1], ['React Hooks', 1], ['Tailwind CSS', 1], ['HTML5', 1], ['CSS3', 1], ['MySQL', 1],
+  ['Figma', 2], ['Adobe XD', 2], ['Canva', 2], ['Power BI', 2], ['Python', 2], ['Pandas', 2], ['NumPy', 2], ['Git', 2], ['GitHub', 2], ['VS Code', 2],
 ];
 
 // t = decimal year, used to turn the dial hand
@@ -79,7 +79,7 @@ export const achievements = [
 ];
 
 export const certs = [
-  ['UI/UX Design & Frontend Development', 'Udemy'],
+  ['UI/UX Design & Frontend Dev', 'Udemy'],
   ['REST API & Spring Boot', 'Infosys'],
   ['Java Essentials', 'HackerRank'],
 ];

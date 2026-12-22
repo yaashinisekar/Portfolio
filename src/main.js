@@ -44,6 +44,45 @@ $('.email').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(me.email); say('Email copied'); }
   catch { getSelection().selectAllChildren($('.email')); say('Press Ctrl+C to copy'); }
 });
+
+const contactForm = $('.contact-form');
+if (contactForm) {
+  const statusEl = $('.form-status', contactForm);
+  const submitBtn = $('.submit-btn', contactForm);
+  const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const setStatus = (msg, isErr = false) => {
+    statusEl.textContent = msg;
+    statusEl.classList.toggle('err', isErr);
+  };
+  contactForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const fd = new FormData(contactForm);
+    const name = String(fd.get('name') || '').trim();
+    const email = String(fd.get('email') || '').trim();
+    const message = String(fd.get('message') || '').trim();
+
+    if (name.length < 2) { setStatus('Please enter your name.', true); contactForm.name.focus(); return; }
+    if (!emailRe.test(email)) { setStatus('Please enter a valid email address.', true); contactForm.email.focus(); return; }
+    if (message.length < 5) { setStatus('Please enter a message (at least 5 characters).', true); contactForm.message.focus(); return; }
+
+    submitBtn.disabled = true;
+    try {
+      const subject = encodeURIComponent(`Portfolio inquiry from ${name}`);
+      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
+      const link = document.createElement('a');
+      link.href = `mailto:${me.email}?subject=${subject}&body=${body}`;
+      link.click();
+      contactForm.reset();
+      setStatus(`Opening your email app to send to ${me.email}.`);
+      say('Email draft ready');
+    } catch {
+      setStatus(`Could not open email app. Please email ${me.email} directly.`, true);
+      say('Failed to open email app');
+    } finally {
+      submitBtn.disabled = false;
+    }
+  });
+}
 const tick = () => { $('time').textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }); };
 tick(); setInterval(tick, 1000);
 

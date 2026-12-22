@@ -2,7 +2,7 @@ import { me, films, projects, counters, facts, journey, achievements, certs } fr
 
 const label = (t) => `<p class="label"><i></i>${t}<s></s></p>`;
 const arc = `<svg class="arc" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100 Q50 -100 100 100 Z"/></svg>`;
-const ext = 'target="_blank" rel="noopener"';
+const ext = 'target="_blank" rel="noopener noreferrer"';
 const pad = (n) => String(n).padStart(2, '0');
 const portrait = './media/portrait.webp';
 
@@ -22,9 +22,9 @@ const dial = () => {
 
 export const markup = `
 <header class="top">
-  <a href="#hero" class="mark" data-go="hero">${me.first}<i></i></a>
-  <nav>${['about', 'work', 'projects', 'skills', 'journey', 'contact'].map((s) => `<a href="#${s}" data-go="${s}">${s[0].toUpperCase() + s.slice(1)}</a>`).join('')}</nav>
-  <a class="res" href="${me.resume}" ${ext}>Resume ↗</a>
+  <a href="#hero" class="mark" data-go="hero" aria-label="Yaashini C. Home">${me.first}<i></i></a>
+  <nav aria-label="Primary">${['about', 'work', 'projects', 'skills', 'journey', 'contact'].map((s) => `<a href="#${s}" data-go="${s}">${s[0].toUpperCase() + s.slice(1)}</a>`).join('')}</nav>
+  <a class="res" href="${me.resume}" ${ext} aria-label="Open Resume PDF">Resume ↗</a>
 </header>
 <main>
 <section class="scene" id="hero" data-story="0"><div class="stage"><div class="inner">
@@ -34,18 +34,19 @@ export const markup = `
   <div class="intro">
     <p class="mono">Hi, I'm Yaashini</p>
     <h1><span><b>Full Stack</b></span><span><b><em>Developer</em></b></span></h1>
+    <p class="mono hero-stack">React.js • Java Spring Boot • UI/UX • Data Analytics</p>
     <a class="pill" href="#work" data-go="work"><i>→</i>See my work</a>
   </div>
-  <blockquote><p>I take applications from <strong>Figma prototypes</strong> all the way to <strong>deployment</strong>.</p><footer class="sign">${me.name}</footer></blockquote>
+  <blockquote><p>From <strong>thoughtful design</strong> to <strong>reliable code</strong>, I build experiences that work.</p><footer class="sign">${me.name}</footer></blockquote>
 </div></div></section>
 
 <section class="scene" id="about" data-story="5"><div class="stage"><div class="inner door">
   <div class="about">
-    <figure><div class="frame"><img src="${portrait}" alt="" loading="lazy"></div><figcaption class="mono">${me.name} · Coimbatore</figcaption></figure>
+    <figure><div class="frame"><img src="${portrait}" alt="Portrait of ${me.name}" width="892" height="1381" loading="lazy"></div><figcaption class="mono">${me.name} · Coimbatore</figcaption></figure>
     <div class="about-text">
       ${label('About me')}
       <h2>I build complete applications, <em>from design to deployment.</em></h2>
-      <p>B.Tech IT student with hands-on experience in React.js, Java Spring Boot and MySQL, backed by UI/UX design and data analytics skills.</p>
+      <p>B.Tech Information Technology student with hands-on experience building full-stack applications using React.js, Java Spring Boot and MySQL, backed by UI/UX design and data analytics skills.</p>
       <dl>${facts.map(([k, v]) => `<div><dt class="mono">${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
     </div>
   </div>
@@ -61,7 +62,7 @@ export const markup = `
   <div class="floor"></div>
   <header class="work-head">${label('Selected work')}<p class="mono">Now screening</p><p class="big-count"><b>01</b> / ${pad(films.length)}</p></header>
   <div class="reel">${films.map((f) => `<div class="film"><video muted loop playsinline preload="none" poster="./media/${f.file}.webp" data-file="${f.file}" aria-label="${f.kind}: ${f.title}"></video><canvas width="320" height="180" aria-hidden="true"></canvas></div>`).join('')}</div>
-  <div class="work-info">${films.map((f, i) => `<article><p class="mono">${f.kind} · sample data</p><h3>${f.title}</h3><p>${f.line}</p><button class="link mono" data-watch="${i}">Watch full screen ↗</button></article>`).join('')}</div>
+  <div class="work-info">${films.map((f, i) => `<article><p class="mono">${f.kind} · sample data</p><h3>${f.title}</h3><p>${f.line}</p><button class="link mono" data-watch="${i}" aria-label="Watch ${f.kind} ${f.title} full screen">Watch full screen ↗</button></article>`).join('')}</div>
 </div></div></section>
 
 <section class="scene rise" id="projects" data-story="3">${arc}<div class="stage"><div class="inner">
@@ -87,13 +88,13 @@ export const markup = `
 
 <section class="scene rise" id="skills" data-story="1">${arc}<div class="stage"><div class="inner">
   <header>${label('Skills')}<h2>The stack, <em>in your hands</em></h2>
-    <p class="legend mono"><span class="k0">Languages & backend</span><span class="k1">Frontend</span><span class="k2">Data, design & tools</span></p>
+    <p class="legend mono"><span class="k0">Languages &amp; Backend</span><span class="k1">Frontend &amp; Database</span><span class="k2">Design &amp; Analytics · Tools</span></p>
     <p class="mono hint2">Push them around, or pick one up</p></header>
   <div class="pit"></div>
 </div></div></section>
 
 <section class="scene rise" id="journey" data-story="3.5">${arc}<div class="stage"><div class="inner">
-  <header>${label('Journey')}<h2>Education and <em>experience</em></h2></header>
+  <header>${label('Journey')}<h2>Education and <em>achievements</em></h2></header>
   <div class="dial">${dial()}<b class="year">2023</b></div>
   <div class="miles">${journey.map((j) => `<article><p class="mono">${j.period}</p><h3>${j.title}</h3><p class="place">${j.place}</p><p>${j.line}</p></article>`).join('')}</div>
 </div></div></section>
@@ -115,8 +116,19 @@ export const markup = `
   <div class="mid">
     ${label('Contact')}
     <h2>Have an idea? Let's <em>build it calmly.</em></h2>
-    <button class="pill email">${me.email}<i>⧉</i></button>
-    <p class="links mono"><a href="${me.github}" ${ext}>GitHub ↗</a><a href="${me.linkedin}" ${ext}>LinkedIn ↗</a><a href="${me.resume}" ${ext}>Resume ↗</a></p>
+    <button class="pill email" type="button" aria-label="Copy email address ${me.email}">${me.email}<i>⧉</i></button>
+    <form class="contact-form" novalidate>
+      <div class="form-row">
+        <label class="field"><span class="mono">Name</span><input type="text" name="name" autocomplete="name" placeholder="Your name" required></label>
+        <label class="field"><span class="mono">Email</span><input type="email" name="email" autocomplete="email" placeholder="you@example.com" required></label>
+      </div>
+      <label class="field"><span class="mono">Message</span><textarea name="message" rows="2" placeholder="Tell me about the role or project" required></textarea></label>
+      <div class="form-foot">
+        <button class="pill dark submit-btn" type="submit">Send message<i>→</i></button>
+        <p class="form-status mono" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+    <p class="links mono"><a href="${me.github}" ${ext}>GitHub ↗</a><a href="${me.linkedin}" ${ext}>LinkedIn ↗</a><a href="${me.resume}" ${ext} aria-label="Open Resume PDF">Resume ↗</a></p>
     <span class="sign">${me.name}</span>
   </div>
   <footer class="mono"><span>© ${new Date().getFullYear()} ${me.name}</span><span>Local time <time></time></span><a href="#hero" data-go="hero">Back to top ↑</a></footer>
